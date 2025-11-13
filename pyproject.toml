@@ -8,5 +8,6 @@ dependencies = [
     "requests",
 ]
 
-[tool.uv.sources]
-requests = { path = "../../../Users/marat/Downloads/requests-2.32.3-py3-none-any.whl" }
+[project.scripts]
+security-scan = "security_scanner.cli:main"
+

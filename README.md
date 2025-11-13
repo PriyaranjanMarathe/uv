@@ -111,7 +111,38 @@ This guide explains how to set up a Python project using `uv`, a versatile packa
    uvx black .\scripts\main.py
    ```
 
-## Step 9: Linting and Formatting Python Files
+## Step 9: Security Scanning - "The Dodda Effect"
+
+**IMPORTANT: Always scan unknown code before running it!**
+
+This project includes a security scanner inspired by [David Dodda's experience](https://blog.daviddodda.com/how-i-almost-got-hacked-by-a-job-interview) where he almost ran malware from a fake job interview. He was saved by asking AI to scan the code first.
+
+1. **Scan a file before running it:**
+   ```powershell
+   uv run python -m security_scanner.cli scripts\main.py
+   ```
+
+2. **Scan an entire directory:**
+   ```powershell
+   uv run python -m security_scanner.cli .
+   ```
+
+3. **What it detects:**
+   - Code execution (eval, exec, os.system)
+   - Crypto wallet access
+   - Hardcoded credentials
+   - Network operations
+   - File operations
+   - Code obfuscation
+
+4. **Example - test the scanner:**
+   ```powershell
+   uv run python -m security_scanner.cli examples\malicious_example.py
+   ```
+
+For more details, see [SECURITY_SCANNER.md](SECURITY_SCANNER.md)
+
+## Step 10: Linting and Formatting Python Files
 
 1. **Format all Python files using `black`:**
    ```powershell
@@ -133,7 +164,8 @@ This guide explains how to set up a Python project using `uv`, a versatile packa
 4. **Add dependencies:** `uv add requests`
 5. **Lock dependencies:** `uv lock`
 6. **Create a script folder and add a Python script.**
-7. **Run the script:** `uv run .\scripts\main.py`
-8. **Install and run tools:** `uv tool install black`, `uvx black .\scripts\main.py`
+7. **Security scan before running:** `uv run python -m security_scanner.cli .\scripts\main.py`
+8. **Run the script:** `uv run .\scripts\main.py`
+9. **Install and run tools:** `uv tool install black`, `uvx black .\scripts\main.py`
 
 By following this guide, you should be able to set up a Python project using `uv` on a Windows environment, manage dependencies, and work with virtual environments effectively.
